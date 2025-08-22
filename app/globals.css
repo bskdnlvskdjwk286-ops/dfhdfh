@@ -1,0 +1,252 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to Web3 color scheme with emerald/green theme */
+  --background: #ffffff; /* Clean white background */
+  --foreground: #475569; /* Primary text color */
+  --card: #f1f5f9; /* Card background */
+  --card-foreground: #475569; /* Card text color */
+  --popover: #ffffff; /* Popover background */
+  --popover-foreground: #475569; /* Popover text color */
+  --primary: #059669; /* Primary emerald color */
+  --primary-foreground: #ffffff; /* Text on primary backgrounds */
+  --secondary: #10b981; /* Secondary emerald accent */
+  --secondary-foreground: #ffffff; /* Text on secondary backgrounds */
+  --muted: #f1f5f9; /* Muted elements */
+  --muted-foreground: #475569; /* Text on muted backgrounds */
+  --accent: #10b981; /* Accent elements */
+  --accent-foreground: #ffffff; /* Text on accent backgrounds */
+  --destructive: #ea580c; /* Destructive actions */
+  --destructive-foreground: #ffffff; /* Text on destructive backgrounds */
+  --border: #e2e8f0; /* Borders */
+  --input: #ffffff; /* Input fields */
+  --ring: rgba(9, 150, 105, 0.5); /* Focus ring for inputs */
+  --chart-1: #059669; /* Chart color 1 */
+  --chart-2: #10b981; /* Chart color 2 */
+  --chart-3: #ea580c; /* Chart color 3 */
+  --chart-4: #4b5563; /* Chart color 4 */
+  --chart-5: #475569; /* Chart color 5 */
+  --radius: 0.5rem; /* Corner rounding */
+  --sidebar: #f1f5f9; /* Sidebar background */
+  --sidebar-foreground: #475569; /* Sidebar text color */
+  --sidebar-primary: #059669; /* Sidebar primary actions */
+  --sidebar-primary-foreground: #ffffff; /* Text on sidebar primary actions */
+  --sidebar-accent: #10b981; /* Sidebar accent elements */
+  --sidebar-accent-foreground: #ffffff; /* Text on sidebar accent elements */
+  --sidebar-border: #e2e8f0; /* Sidebar border color */
+  --sidebar-ring: rgba(9, 150, 105, 0.5); /* Sidebar focus ring */
+}
+
+.dark {
+  /* Dark mode with professional Web3 colors */
+  --background: #0f172a; /* Dark navy background */
+  --foreground: #f1f5f9; /* Light text */
+  --card: #1e293b; /* Dark card background */
+  --card-foreground: #f1f5f9; /* Light card text */
+  --popover: #1e293b; /* Dark popover */
+  --popover-foreground: #f1f5f9; /* Light popover text */
+  --primary: #10b981; /* Brighter emerald for dark mode */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #059669; /* Darker emerald for secondary */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #334155; /* Muted dark elements */
+  --muted-foreground: #94a3b8; /* Muted text */
+  --accent: #10b981; /* Accent emerald */
+  --accent-foreground: #ffffff; /* White text on accent */
+  --destructive: #ea580c; /* Orange for destructive */
+  --destructive-foreground: #ffffff; /* White text */
+  --border: #334155; /* Dark borders */
+  --input: #1e293b; /* Dark input backgrounds */
+  --ring: rgba(16, 185, 129, 0.5); /* Emerald focus ring */
+  --chart-1: #10b981;
+  --chart-2: #059669;
+  --chart-3: #ea580c;
+  --chart-4: #64748b;
+  --chart-5: #475569;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #059669;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #334155;
+  --sidebar-ring: rgba(16, 185, 129, 0.5);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Web3 gradient background with blockchain-inspired pattern */
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%);
+  }
+
+  /* Web3 animations - clean and professional */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes pulse-emerald {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gradient-shift {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes neon-pulse {
+    from {
+      box-shadow: 0 0 5px rgba(16, 185, 129, 0.2), 0 0 10px rgba(16, 185, 129, 0.2), 0 0 15px rgba(16, 185, 129, 0.2);
+    }
+    to {
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4), 0 0 20px rgba(16, 185, 129, 0.4), 0 0 30px rgba(16, 185, 129, 0.4);
+    }
+  }
+
+  /* Web3 utility classes */
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+  .pulse-emerald {
+    animation: pulse-emerald 2s infinite;
+  }
+  .slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+  .gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+  }
+
+  .web3-border {
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+  }
+
+  .blockchain-grid {
+    background-image: linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .cyber-grid {
+    background-image: linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .neon-border {
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2), inset 0 0 10px rgba(16, 185, 129, 0.1);
+  }
+
+  .neon-pulse {
+    animation: neon-pulse 2s ease-in-out infinite alternate;
+  }
+
+  .cyan-glow {
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Web3 scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--muted);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--secondary), var(--primary));
+  }
+}
